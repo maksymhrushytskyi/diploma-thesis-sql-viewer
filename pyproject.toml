@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-viewer"
+version = "1.1.0"
+description = "Desktop SQLite client with natural-language queries powered by an LLM"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Maksym Hrushytskyi" }]
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.4",
+    "reportlab>=4.0",
+    "python-docx>=1.0",
+    "openpyxl>=3.1",
+    "g4f",
+]
+
+[project.optional-dependencies]
+voice = ["SpeechRecognition>=3.10", "PyAudio>=0.2.13"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+sql-viewer = "sql_viewer.app:main"
+
+[tool.setuptools.packages.find]
+include = ["sql_viewer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
